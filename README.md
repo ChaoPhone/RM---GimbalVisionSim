@@ -57,46 +57,6 @@ python vision_sim_main.py
 }
 ```
 
-| 参数 | 说明 |
-|------|------|
-| `baud` | 串口波特率 |
-| `mode` | 控制模式 |
-| `rate` | 发送频率 (Hz) |
-| `yaw/pitch.minimum` | 方波最小值 (rad) |
-| `yaw/pitch.maximum` | 方波最大值 (rad) |
-| `yaw/pitch.period` | 方波周期 (s) |
-
-## 📡 通信协议
-
-### 视觉 → 云台 (29 字节)
-
-| 字段 | 类型 | 说明 |
-|------|------|------|
-| 帧头 | 2B | `0x53 0x50` |
-| 模式 | 1B | 控制模式 |
-| yaw | 4B float | 偏航角 (rad) |
-| yaw_vel | 4B float | 偏航角速度 |
-| yaw_acc | 4B float | 偏航角加速度 |
-| pitch | 4B float | 俯仰角 (rad) |
-| pitch_vel | 4B float | 俯仰角速度 |
-| pitch_acc | 4B float | 俯仰角加速度 |
-| CRC16 | 2B | 校验码 |
-
-### 云台 → 视觉 (43 字节)
-
-| 字段 | 类型 | 说明 |
-|------|------|------|
-| 帧头 | 2B | `0x53 0x50` |
-| 模式 | 1B | 控制模式 |
-| q[4] | 16B float[4] | 四元数姿态 |
-| yaw | 4B float | 实际偏航角 |
-| yaw_vel | 4B float | 实际偏航角速度 |
-| pitch | 4B float | 实际俯仰角 |
-| pitch_vel | 4B float | 实际俯仰角速度 |
-| bullet_speed | 4B float | 弹速 |
-| bullet_count | 2B uint16 | 弹数 |
-| CRC16 | 2B | 校验码 |
-
 ## 📁 项目结构
 
 ```
