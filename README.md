@@ -4,9 +4,13 @@
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![RoboMaster](https://img.shields.io/badge/RoboMaster-2026-purple)](https://www.robomaster.com/)
 
-> 🎯 **电控宝宝的成长利器** - 在没有小电脑的情况下，快速调试云台 PID 参数
+点击下方链接下载exe！记得点个star支持项目！！
 
 [![Download VisionSim.exe](https://img.shields.io/badge/Download-VisionSim.exe-brightgreen?style=for-the-badge)](https://github.com/ChaoPhone/RM---GimbalVisionSim/releases/download/v0.5.0/VisionSim.exe)
+
+> 🎯 **电控宝宝的成长利器** - 在没有小电脑的情况下，快速调试云台 PID 参数
+
+---
 
 ## 📸 效果展示
 
