@@ -3,7 +3,14 @@
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![RoboMaster](https://img.shields.io/badge/RoboMaster-2026-purple)](https://www.robomaster.com/)
+
 > 🎯 **电控宝宝的成长利器** - 在没有小电脑的情况下，快速调试云台 PID 参数
+
+[![Download VisionSim.exe](https://img.shields.io/badge/Download-VisionSim.exe-brightgreen?style=for-the-badge)](https://github.com/ChaoPhone/RM---GimbalVisionSim/releases/download/v0.5.0/VisionSim.exe)
+
+## 📸 效果展示
+
+![Yaw & Pitch 曲线图](image/yaw_pitch_view.jpg)
 
 ## ✨ 功能特性
 
@@ -11,43 +18,22 @@
 - 🔄 **双向通信** - 发送 yaw/pitch 目标值，接收云台姿态反馈（含四元数）
 - ⚙️ **灵活配置** - JSON 配置文件，轻松调整方波参数、波特率、发送频率
 - 🛡️ **协议可靠** - CRC16 校验，帧头识别，确保数据完整性
-- 📈 **历史记录** - 保存近 10 秒数据，便于分析
 
 ## 🚀 快速开始
 
-### 环境要求
+### 方式一：直接运行 exe（推荐）
 
-- Python 3.8+
-- Windows / Linux / macOS
+1. 点击上方 **Download VisionSim.exe** 按钮下载
+2. 连接串口设备
+3. 双击运行 `VisionSim.exe`
+4. 选择串口端口，实时观察 PID 效果
 
-### 安装依赖
+### 方式二：源码运行
 
 ```bash
-# 创建虚拟环境（可选）
-python -m venv .venv
-
-# 激活虚拟环境
-# Windows:
-.\.venv\Scripts\activate
-# Linux/macOS:
-source .venv/bin/activate
-
-# 安装依赖
 pip install -r requirements.txt
-```
-
-### 运行
-
-```bash
 python vision_sim_main.py
 ```
-
-启动后：
-1. 选择串口（如 `COM6`）
-2. 自动开始收发数据
-3. 实时查看曲线图
-
-**退出方式**：`Ctrl+C` 或关闭图形窗口
 
 ## ⚙️ 配置说明
 
@@ -55,14 +41,13 @@ python vision_sim_main.py
 
 ```json
 {
-  "baud": 115200,           // 波特率
-  "mode": 1,                // 通信模式
-  "rate": 100.0,            // 发送频率 (Hz)
-  "print_every": 20,        // 每 N 帧打印一次
+  "baud": 115200,
+  "mode": 1,
+  "rate": 100.0,
   "yaw": {
-    "minimum": 0.0,         // 方波最小值 (rad)
-    "maximum": 0.3,         // 方波最大值 (rad)
-    "period": 4.0           // 方波周期 (s)
+    "minimum": 0.0,
+    "maximum": 0.3,
+    "period": 4.0
   },
   "pitch": {
     "minimum": -0.3,
@@ -72,13 +57,22 @@ python vision_sim_main.py
 }
 ```
 
+| 参数 | 说明 |
+|------|------|
+| `baud` | 串口波特率 |
+| `mode` | 控制模式 |
+| `rate` | 发送频率 (Hz) |
+| `yaw/pitch.minimum` | 方波最小值 (rad) |
+| `yaw/pitch.maximum` | 方波最大值 (rad) |
+| `yaw/pitch.period` | 方波周期 (s) |
+
 ## 📡 通信协议
 
 ### 视觉 → 云台 (29 字节)
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
-| 帧头 | 2B | `0x53 0x50` ('S' 'P') |
+| 帧头 | 2B | `0x53 0x50` |
 | 模式 | 1B | 控制模式 |
 | yaw | 4B float | 偏航角 (rad) |
 | yaw_vel | 4B float | 偏航角速度 |
@@ -103,57 +97,6 @@ python vision_sim_main.py
 | bullet_count | 2B uint16 | 弹数 |
 | CRC16 | 2B | 校验码 |
 
-## 🎮 使用场景
-
-### 1. PID 参数调试
-
-```
-1. 设置方波参数（如 ±0.3 rad，周期 4s）
-2. 观察实际值曲线的响应特性
-3. 调整 PID 参数，观察超调、震荡、响应速度
-4. 重复直到达到理想的控制效果
-```
-
-### 2. 电控前期开发
-
-- ✅ 无需等待视觉小电脑到位
-- ✅ 无需真实目标检测
-- ✅ 快速验证云台控制逻辑
-- ✅ 验证通信协议正确性
-
-### 3. 协议联调
-
-- 验证帧格式
-- 测试 CRC 校验
-- 检查数据解析
-
-## 🔧 常见问题
-
-<details>
-<summary><b>串口打开失败</b></summary>
-
-- 检查端口号是否正确
-- 确认设备已连接
-- 检查端口是否被其他程序占用
-- 尝试重新插拔 USB
-</details>
-
-<details>
-<summary><b>无串口可选</b></summary>
-
-- 检查 USB 线缆连接
-- 确认驱动已安装
-- 按回车键刷新串口列表
-</details>
-
-<details>
-<summary><b>曲线无更新</b></summary>
-
-- 确认下位机已进入视觉控制模式
-- 检查下位机是否在回传协议数据
-- 验证波特率配置是否一致
-</details>
-
 ## 📁 项目结构
 
 ```
@@ -163,16 +106,8 @@ python vision_sim_main.py
 ├── vision_sim_protocol.py  # 通信协议定义
 ├── vision_sim_config.json  # 配置文件
 ├── requirements.txt        # 依赖列表
-└── README.md              # 说明文档
+└── README.md               # 说明文档
 ```
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
-## 📄 许可证
-
-[MIT License](LICENSE)
 
 ---
 
