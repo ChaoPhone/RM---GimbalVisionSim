@@ -2,7 +2,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
+[![RoboMaster](https://img.shields.io/badge/RoboMaster-2026-purple)](https://www.robomaster.com/)
 > 🎯 **电控宝宝的成长利器** - 在没有小电脑的情况下，快速调试云台 PID 参数
 
 ## ✨ 功能特性
