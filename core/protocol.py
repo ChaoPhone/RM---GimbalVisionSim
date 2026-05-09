@@ -1,15 +1,27 @@
+"""
+统一通信协议编解码模块
+
+定义全局帧头 0x53 0x50 ('S' 'P')、CRC16 校验，
+以及 VisionToGimbal(29B) 和 GimbalToVision(43B) 帧格式。
+
+此模块为所有子系统的协议基础，无外部依赖。
+"""
+
 from __future__ import annotations
 
 import struct
 
 
+# ── 帧头与模式 ──────────────────────────────────────────────
 FRAME_HEAD_0 = 0x53  # 'S'
 FRAME_HEAD_1 = 0x50  # 'P'
 MODE_AIM = 1
+
 VISION_TO_GIMBAL_LEN = 29
 GIMBAL_TO_VISION_LEN = 43
 
 
+# ── CRC16 查找表 ────────────────────────────────────────────
 CRC16_TABLE = (
     0x0000, 0x1189, 0x2312, 0x329B, 0x4624, 0x57AD, 0x6536, 0x74BF,
     0x8C48, 0x9DC1, 0xAF5A, 0xBED3, 0xCA6C, 0xDBE5, 0xE97E, 0xF8F7,
@@ -47,12 +59,15 @@ CRC16_TABLE = (
 
 
 def crc16_calc(data: bytes, init: int = 0xFFFF) -> int:
+    """CRC16 校验计算"""
     crc = init
     for b in data:
         index = (crc ^ b) & 0xFF
         crc = ((crc >> 8) ^ CRC16_TABLE[index]) & 0xFFFF
     return crc
 
+
+# ── 帧构建 / 解析 ───────────────────────────────────────────
 
 def build_vision_to_gimbal_frame(
     mode: int,
@@ -63,6 +78,7 @@ def build_vision_to_gimbal_frame(
     pitch_vel: float,
     pitch_acc: float,
 ) -> bytes:
+    """构建 VisionToGimbal 帧（29字节，上位机→云台）"""
     payload_wo_crc = struct.pack(
         "<2sBffffff",
         bytes((FRAME_HEAD_0, FRAME_HEAD_1)),
@@ -82,6 +98,7 @@ def build_vision_to_gimbal_frame(
 
 
 def parse_gimbal_to_vision_frame(raw: bytes) -> dict[str, object]:
+    """解析 GimbalToVision 帧（43字节，云台→上位机）"""
     if len(raw) != GIMBAL_TO_VISION_LEN:
         raise ValueError(
             f"GimbalToVision frame len mismatch: {len(raw)} != {GIMBAL_TO_VISION_LEN}"

@@ -1,0 +1,18 @@
+{
+  "baud": 115200,
+  "mode": 1,
+  "rate": 100.0,
+  "print_every": 20,
+  "history_seconds": 10.0,
+  "read_timeout": 0.1,
+  "yaw": {
+    "minimum": 0.0,
+    "maximum": 0.0,
+    "period": 4.0
+  },
+  "pitch": {
+    "minimum": 0.0,
+    "maximum": 0.3,
+    "period": 4.0
+  }
+}

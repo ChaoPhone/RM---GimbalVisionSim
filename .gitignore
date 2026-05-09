@@ -1,4 +1,4 @@
-# Byte-compiled / optimized / DLL files
+# Python byte-compiled
 __pycache__/
 *.py[cod]
 *$py.class
@@ -7,10 +7,13 @@ __pycache__/
 .venv/
 venv/
 ENV/
+env/
 
-# PyInstaller
+# Build artifacts
 build/
 dist/
+*.egg-info/
+*.egg
 *.spec
 
 # IDE
@@ -18,6 +21,7 @@ dist/
 .vscode/
 *.swp
 *.swo
+*~
 
 # OS
 .DS_Store
@@ -25,3 +29,24 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+.coverage
+coverage/
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Simulation generated data
+pid_tuning_data/
+data/
+sim_output/
+
+# Reference repository clone
+ref_repo/
+
+# WorkBuddy
+.workbuddy/

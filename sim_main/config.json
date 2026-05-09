@@ -11,8 +11,8 @@
     "period": 4.0
   },
   "pitch": {
-    "minimum": -0.3,
-    "maximum": 0.0,
+    "minimum": 0.0,
+    "maximum": 0.3,
     "period": 4.0
   }
 }

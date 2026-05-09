@@ -1,0 +1,52 @@
+{
+    "deepseek_api_key": "sk-056050ffb241407c983a373f2050ffa5",
+    "tuning_strategy": "deepseek",
+    "max_iterations": 10,
+    "collect_duration": 5.0,
+    "history_seconds": 10.0,
+    "safe_limits": {
+        "yaw_angle": {
+            "kp_max": 10.0,
+            "kp_min": 0.1,
+            "ki_max": 1.0,
+            "ki_min": 0.0,
+            "kd_max": 0.1,
+            "kd_min": 0.0
+        },
+        "yaw_speed": {
+            "kp_max": 200.0,
+            "kp_min": 10.0,
+            "ki_max": 10.0,
+            "ki_min": 0.0,
+            "kd_max": 10.0,
+            "kd_min": 0.0
+        },
+        "pitch_angle": {
+            "kp_max": 5.0,
+            "kp_min": 0.1,
+            "ki_max": 10.0,
+            "ki_min": 0.0,
+            "kd_max": 1.0,
+            "kd_min": 0.0
+        },
+        "pitch_speed": {
+            "kp_max": 100.0,
+            "kp_min": 10.0,
+            "ki_max": 10.0,
+            "ki_min": 0.0,
+            "kd_max": 5.0,
+            "kd_min": 0.0
+        }
+    },
+    "satisfaction_threshold": {
+        "overshoot": 5.0,
+        "rise_time": 0.5,
+        "steady_error": 0.01
+    },
+    "default_params": {
+        "yaw_angle": {"kp": 2.415, "ki": 0.1, "kd": 0.000001},
+        "yaw_speed": {"kp": 120.0, "ki": 0.01, "kd": 0.0},
+        "pitch_angle": {"kp": 0.68, "ki": 5.0, "kd": 0.0},
+        "pitch_speed": {"kp": 40.0, "ki": 5.0, "kd": 0.0}
+    }
+}

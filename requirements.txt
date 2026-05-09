@@ -1,2 +1,4 @@
 pyserial
 matplotlib
+requests
+numpy
